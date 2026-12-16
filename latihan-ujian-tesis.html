@@ -1,0 +1,400 @@
+<title>Latihan ujian tesis</title>
+<meta name="claude:search" content="Aplikasi latihan ujian tesis berbahasa Indonesia tentang kualitas layanan elektronik dan loyalitas pengguna aplikasi investasi. Berisi kartu tanya-jawab yang bisa dibalik, kuis pilihan ganda, soal jawab singkat yang dinilai otomatis, essay dengan cek kata kunci, dan simulasi sidang dengan penghitung waktu. Mirip flashcard Anki atau Quizlet dengan pelacak kemajuan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#566270,#9aa6b2);--line:light-dark(#e2e6ea,#27303a);--card:light-dark(#f6f7f8,#171d24);--y:#ffd84a;--yi:#101418;--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 18px}
+.count{display:inline-block;background:var(--y);color:var(--yi);font-weight:800;padding:2px 10px;border-radius:6px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+nav button,.btn{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri{background:var(--y);color:var(--yi);border-color:var(--y)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:8px 0 0}
+.legend b{color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select{font:16px Manrope,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);margin:16px 0;min-height:320px;display:flex;flex-direction:column}
+.tag{font-size:13px;color:var(--mut);font-weight:600}
+.q{font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:700;margin:8px 0 14px}
+.a{white-space:pre-line;border-top:2px solid var(--y);padding-top:14px;font-size:16px}
+.grow{flex:1}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opt{text-align:left;font:600 16px Manrope,sans-serif;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.timer{font-size:clamp(40px,8vw,64px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.note{font-size:13px;color:var(--mut)}
+.big{font-size:clamp(36px,7vw,56px);font-weight:800;line-height:1}
+textarea,input.in{font:16px/1.5 Manrope,sans-serif;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:12px 14px}
+textarea{min-height:200px;resize:vertical}
+input.in{min-height:48px}
+textarea:focus-visible,input.in:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.kw span{font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.kw span.hit{border-color:var(--ok);color:var(--ok)}
+.res{font-weight:800;margin:10px 0 4px}
+.res.ok{color:var(--ok)}.res.no{color:var(--bad)}
+@media (prefers-reduced-motion:no-preference){.card{transition:background .2s}}
+</style>
+
+<div class="band"><div class="wrap">
+<h1>Latihan ujian tesis</h1>
+<p class="sub">Pengaruh kualitas layanan elektronik terhadap loyalitas pelanggan Ajaib · ujian Rabu, 23 Desember 2026 pukul 10.00 · <span class="count" id="left"></span></p>
+<div class="bar" id="pbar"></div>
+<div class="legend" id="leg"></div>
+<nav id="tabs">
+<button data-m="kartu" aria-pressed="true">Kartu tanya-jawab</button>
+<button data-m="kuis" aria-pressed="false">Pilihan ganda</button>
+<button data-m="sa" aria-pressed="false">Jawab singkat</button>
+<button data-m="es" aria-pressed="false">Essay</button>
+<button data-m="sim" aria-pressed="false">Simulasi sidang</button>
+</nav>
+
+<section id="v-kartu">
+<div class="row"><label for="f-bab" class="note">Materi</label><select id="f-bab"></select><label for="f-st" class="note">Tampilkan</label><select id="f-st"><option value="all">Semua</option><option value="todo">Belum dikuasai</option><option value="new">Belum pernah dibuka</option></select></div>
+<div class="card" id="fc"></div>
+<div class="row" id="fc-ctl"></div>
+</section>
+
+<section id="v-kuis" hidden>
+<div class="card" id="qz"></div>
+</section>
+
+<section id="v-sa" hidden>
+<div class="card" id="sa"></div>
+</section>
+
+<section id="v-es" hidden>
+<div class="card" id="es"></div>
+</section>
+
+<section id="v-sim" hidden>
+<div class="card" id="sm"></div>
+</section>
+<p class="note">Kemajuan tersimpan di browser ini saja. Kalau pindah ke HP atau laptop lain, kemajuannya mulai dari nol.</p>
+</div></div>
+
+<script>
+{
+const BAB={1:"Hari 1 · Bab I–II",2:"Hari 2 · Bab III",3:"Hari 3 · Bab IV–V",4:"Soal sulit"};
+const Q=[
+[1,"Ceritakan inti penelitian Anda dalam satu menit.","Ajaib punya pengguna terbesar kedua (±7 juta) tetapi rating App Store terendah (4,2) di antara lima aplikasi investasi, ditambah gangguan teknis berulang dan sengketa transaksi.\nSaya menguji lima dimensi kualitas layanan elektronik (efisiensi, keandalan, keamanan, responsivitas, desain antarmuka) → kepuasan dan kepercayaan → loyalitas.\n300 pengguna aktif, PLS-SEM, lalu IPMA. 12 dari 13 hipotesis diterima; kepuasan pendorong loyalitas terbesar dan sekaligus prioritas perbaikan karena kinerjanya terendah."],
+[1,"Apa masalah penelitiannya? Bukankah Ajaib sudah sukses?","Sukses akuisisi belum tentu sukses retensi. Jumlah pengguna hanya mencerminkan unduhan; rating diberikan setelah benar-benar memakai.\nAjaib posisi 2 jumlah pengguna dan peringkat 6 frekuensi transaksi BEI (5,74%), tetapi rating App Store 4,2 terendah (Bibit 4,8; Stockbit 4,7; Pluang 4,6). Kesenjangan inilah masalahnya."],
+[1,"Sebutkan empat tujuan penelitian.","1. Mengidentifikasi profil dan perilaku pengguna Ajaib (subbab 4.1).\n2. Menganalisis pengaruh dimensi kualitas layanan elektronik terhadap kepuasan dan kepercayaan (4.2).\n3. Menganalisis pengaruh kepuasan dan kepercayaan terhadap loyalitas (4.3).\n4. Merumuskan prioritas perbaikan untuk meningkatkan loyalitas (4.4)."],
+[1,"Kenapa hanya Ajaib, tidak dibandingkan dengan aplikasi lain?","Basis pengguna besar dan masalah layanannya paling terdokumentasi: gangguan 10 Agustus 2022, gagal login 14 Mei 2025, logout otomatis dan gagal tarik dana 5 November 2025, sengketa Rp1,8 miliar yang dipanggil OJK.\nFokus tunggal membuat rekomendasi lebih tajam. Perbandingan antaraplikasi masuk saran penelitian lanjutan."],
+[1,"Teori apa yang dipakai dan apa peran masing-masing?","SOR menyusun alur: kualitas layanan (stimulus) → kepuasan dan kepercayaan (organism) → loyalitas (response).\nDeLone & McLean IS Success Model menjelaskan isi stimulus (kualitas dipecah jadi dimensi).\nCommitment-Trust Theory (Morgan & Hunt 1994) menjustifikasi kepercayaan setara kepuasan sebagai mediator."],
+[1,"Kenapa perlu dua mediator? Bukankah kepuasan saja cukup?","Di investasi yang berisiko tinggi, puas saja tidak cukup tanpa keyakinan rasional pada integritas dan kompetensi platform. Aplikasi mudah dipakai tapi pernah bocor tetap ditinggalkan.\nJadi ada jalur afektif (kepuasan) dan kognitif (kepercayaan) yang paralel (Chmeis & Zaiter 2024; Alnaim et al. 2022)."],
+[1,"Apa definisi lima dimensi kualitas layanan elektronik?","Efisiensi: mudah dan cepat memakai aplikasi dan menyelesaikan transaksi.\nKeandalan: aplikasi tersedia, bebas error, transaksi akurat sesuai janji.\nKeamanan: transaksi dan data pribadi terlindungi, OTP/biometrik berfungsi.\nResponsivitas: layanan pelanggan cepat, solutif, mudah dihubungi.\nDesain antarmuka: tata letak, ikon, tampilan visual jelas dan menarik."],
+[1,"Apa beda kepuasan dan kepercayaan?","Kepuasan: evaluasi afektif setelah pemakaian, kinerja dibanding harapan (Oliver 1999).\nKepercayaan: keyakinan kognitif bahwa penyedia jujur, kompeten, berintegritas (Morgan & Hunt 1994).\nKepuasan dari pengalaman; kepercayaan dari konsistensi pemenuhan janji. Kepuasan juga memengaruhi kepercayaan (H11)."],
+[1,"Loyalitas diukur seperti apa?","Multidimensional, enam indikator: loyalitas sikap LS1–LS3 (merekomendasikan, menjadikan pilihan utama) dan loyalitas perilaku LP1–LP3 (terus memakai rutin, tidak beralih ke pesaing)."],
+[1,"Sebutkan 13 hipotesis secara ringkas.","H1–H5: EF, KA, KM, RS, DA → kepuasan.\nH6–H10: EF, KA, KM, RS, DA → kepercayaan.\nH11: kepuasan → kepercayaan.\nH12: kepuasan → loyalitas.\nH13: kepercayaan → loyalitas."],
+[1,"Kenapa dimensi kualitas layanan tidak langsung ke loyalitas?","Logika SOR: stimulus diproses dulu di kondisi internal (organism) sebelum jadi respons. Pengguna tidak loyal karena aplikasinya cepat, tetapi karena kecepatan itu membuat puas dan yakin. Pengaruh ke loyalitas tetap dihitung sebagai pengaruh tidak langsung dan total (Tabel 29–30)."],
+[1,"Apa kebaruan (novelty) penelitian Anda?","1. Mediasi ganda paralel sekaligus berantai di konteks aplikasi investasi.\n2. Integrasi SOR, D&M, dan Commitment-Trust dalam satu model.\n3. IPMA tingkat variabel dan indikator untuk prioritas yang operasional.\n4. Profil pengguna: dana orang tua dan finfluencer pada Generasi Z."],
+[2,"Bagaimana populasi, teknik sampling, dan kriteria responden?","Populasi: pengguna aktif Ajaib. Non-probability, purposive sampling.\nKriteria: WNI, ≥18 tahun, akun aktif, ≥2 transaksi dalam enam bulan terakhir.\nSurvei daring 28 September–7 Oktober 2026."],
+[2,"Kenapa 300 responden? Apa dasarnya?","Hair et al. (2010): 5–10 × jumlah indikator. 32 indikator → 160–320 responden.\nSetelah penyaringan (tidak memenuhi kriteria dan straight-lining) tersisa 300 valid."],
+[2,"Hasil 300 responden mewakili 7 juta pengguna?","Tidak secara statistik, dan sudah saya akui di ruang lingkup dan keterbatasan. Purposive sampling → hasil dibaca sebagai kecenderungan pengguna aktif sesuai kriteria. Tujuan PLS-SEM menguji hubungan antarvariabel, bukan menaksir proporsi populasi."],
+[2,"Kuesioner hanya setuju–tidak setuju. Bagaimana itu menggambarkan sikap?","Skala Likert dirancang Likert (1932) untuk mengukur sikap. Persetujuan terhadap pernyataan evaluatif = arah dan intensitas penilaian; sikap dibaca dari gabungan butir sebagai skor variabel laten (Joshi et al. 2015; Ferrando et al. 2025).\nButir mencakup tiga komponen sikap SOR: kognitif (EF, KA, KM, RS, DA, KC), afektif (KP1, KP4), konatif (LS1, LP1, LP3)."],
+[2,"Kenapa PLS-SEM, bukan CB-SEM atau regresi?","1. Tujuan prediktif: menjelaskan varians loyalitas.\n2. Model kompleks: 8 konstruk, 32 indikator, mediasi paralel dan berantai.\n3. Tidak perlu normalitas multivariat.\n4. Stabil pada sampel moderat.\nRegresi tidak bisa menguji model pengukuran dan banyak jalur mediasi sekaligus."],
+[2,"Jelaskan tahapan pengolahan data.","1. Unduh data Google Form, cek kelengkapan.\n2. Saring → 300 valid.\n3. Kodekan di Excel 2021 (skor 1–5, kode Tabel 3).\n4. Deskriptif di Excel.\n5. SmartPLS 4: algoritma PLS (path weighting), bootstrapping 5.000, PLSpredict 10 folds × 10, IPMA dengan loyalitas sebagai target."],
+[2,"Apa kriteria evaluasi model pengukuran dan hasilnya?","Outer loading ≥0,70: 31 dari 32 (EF3 0,693 dipertahankan).\nAVE >0,50: 0,528–0,643.\nCronbach 0,721–0,822; CR 0,825–0,870 (>0,70).\nHTMT <0,85: tertinggi 0,732 (KP–LP).\nFornell-Larcker terpenuhi."],
+[2,"EF3 loading-nya 0,693, kenapa tidak dibuang?","Hanya sedikit di bawah 0,70, sementara AVE efisiensi (0,542) dan CR (0,825) tetap memenuhi. Indikator 0,40–0,70 boleh dipertahankan bila penghapusan tidak menaikkan AVE/CR secara berarti dan penting untuk validitas isi (Hair et al. 2022). EF3 (transaksi cepat) adalah inti efisiensi. Dicatat di keterbatasan."],
+[2,"Apa kriteria evaluasi model struktural dan hasilnya?","VIF inner 1,096–1,491.\nR²: KP 0,329; KC 0,388; LP 0,368 (lemah–sedang).\nQ²predict 0,269–0,328 (positif).\nf² terbesar KP→LP 0,256.\nSRMR 0,064/0,069 (<0,08); GoF 0,453 (besar).\nSignifikan bila t >1,96 dan p <0,05."],
+[2,"Apa itu IPMA dan bedanya dengan IPA klasik?","IPA klasik (Martilla & James 1977) menanyakan kepentingan dan kinerja langsung ke responden.\nIPMA (Hock et al. 2010; Ringle & Sarstedt 2016): importance dari pengaruh total di model, performance dari skor indikator 0–100 yang dibobot outer weight."],
+[2,"Bagaimana menghitung performance? Beri contoh.","Performance = (rata-rata − min) / (maks − min) × 100.\nEF1: (3,913 − 1)/4 × 100 = 72,83.\nKP1: (3,910 − 2)/3 × 100 = 63,67. KP1 tidak pernah dapat skor 1, jadi pembagi lebih kecil."],
+[2,"Bagaimana menghitung importance? Contohkan efisiensi.","Importance = pengaruh total ke loyalitas. Efisiensi lewat tiga lintasan:\n(0,250 × 0,454) + (0,262 × 0,243) + (0,250 × 0,186 × 0,243) = 0,113 + 0,064 + 0,011 = 0,189."],
+[2,"Apa syarat IPMA valid, dan apakah terpenuhi?","Ringle & Sarstedt (2016), semua terpenuhi:\n1. Skala metrik/setara interval, arah sama: Likert 1–5, pernyataan positif.\n2. Semua outer weight positif.\n3. Model pengukuran valid dan reliabel (4.2.2)."],
+[2,"Kuesioner tidak menanyakan “seberapa penting”. Kok bisa ada importance?","Justru kelebihan IPMA: importance diturunkan dari kekuatan hubungan di model (pengaruh total), bukan opini responden yang cenderung menilai semuanya penting. Persetujuan responden dipakai di sisi performance sebagai kinerja yang dipersepsikan."],
+[3,"Bagaimana profil umum responden?","Laki-laki 51,7%, perempuan 48,3%. Gen Z 59,0% (terbanyak 25–29 tahun, 31,3%). Sarjana 46,0%. Pegawai swasta 34,0%.\nDana: gaji sendiri 61,3%, uang saku/orang tua 17,7%.\nGen Z kenal Ajaib dari media sosial 89,8%, didorong finfluencer 32,2%. 74,3% juga pakai aplikasi lain (Bibit, Stockbit)."],
+[3,"Investor muda pakai dana orang tua: cuma modal awal? Inisiatif sendiri atau disuruh?","Bukan sekadar modal awal. Dari 39 responden 18–24 tahun: 66,7% sudah ≥1 tahun, 69,2% bertransaksi ≥4 kali per enam bulan, 71,8% ≤Rp1 juta per transaksi → transaksi kecil berulang dari uang saku.\nOrang tua pendorong utama hanya 15,3% Gen Z; sisanya finfluencer, teman/saudara, inisiatif sendiri."],
+[3,"Ada usia 30–34 yang masih pakai dana orang tua. Kenapa?","11 orang (15,1% kelompok itu). Mereka sudah bekerja, jadi bukan karena belum berpenghasilan. Dana berupa titipan aset keluarga, dana hari tua, atau warisan yang dikelola dan diputar anak. Asal-usul dana belum diukur terstruktur → keterbatasan."],
+[3,"Apakah sumber dana membedakan kepuasan, kepercayaan, loyalitas?","Kruskal-Wallis tiga kelompok: kepercayaan berbeda (p = 0,047), loyalitas berbeda (p = 0,011), kepuasan tidak (p = 0,128). Pengguna dana orang tua sama puasnya, tetapi kepercayaan dan loyalitasnya lebih rendah."],
+[3,"Hipotesis mana yang ditolak dan kenapa?","H9 RS → KC: 0,086; t = 1,564; p = 0,118; f² = 0,010.\nLayanan pelanggan dipakai hanya saat ada masalah → perannya service recovery, bukan membangun keyakinan atas kompetensi. Tetap berpengaruh tidak langsung lewat kepuasan (0,040; p = 0,008) = mediasi penuh."],
+[3,"Jalur mana yang paling kuat dan paling lemah?","Terkuat: KP → LP 0,454 (t = 8,419; f² 0,256).\nDimensi terkuat: efisiensi → KP 0,250 dan → KC 0,262.\nSignifikan terlemah: DA → KP 0,138 (t = 2,691)."],
+[3,"Kenapa efisiensi paling berpengaruh dan desain antarmuka paling kecil?","Inti aplikasi investasi: transaksi cepat dan informasi mudah; di saham, telat sesaat mengubah harga. Desain sudah standar dasar di semua aplikasi. Keandalan dan keamanan dianggap syarat minimum, baru terasa saat ada gangguan."],
+[3,"R² hanya 0,33–0,39. Bukankah modelnya lemah?","Lemah–sedang, umum untuk survei perilaku konsumen (Hair et al. 2022). Alasannya: faktor di luar model (imbal hasil, biaya, fitur, citra), 74,3% multi-aplikasi, dan skor homogen (3,87–4,05). Q²predict positif dan GoF 0,453 → model layak."],
+[3,"Jelaskan peran mediasi kepuasan dan kepercayaan.","Kepuasan: mediasi parsial komplementer EF, KA, KM, DA → KC; mediasi penuh RS → KC.\nDimensi → KP → LP: semua signifikan (0,063–0,113).\nDimensi → KC → LP: signifikan kecuali RS (p = 0,160).\nBerantai dimensi → KP → KC → LP: semua signifikan. (Zhao et al. 2010)"],
+[3,"Urutkan pengaruh total dimensi terhadap loyalitas.","Efisiensi 0,189 → keandalan 0,137 → responsivitas 0,128 → keamanan 0,124 → desain antarmuka 0,108.\nKepuasan 0,499 (0,454 + 0,045); kepercayaan 0,243."],
+[3,"Hasil IPMA tingkat variabel: siapa di kuadran mana?","Cut-off: importance 0,204; performance 72,43.\nIV Concentrate Here: kepuasan (0,499; 69,12).\nI Keep Up the Good Work: kepercayaan (0,243; 74,87).\nII Possible Overkill: efisiensi, keandalan, desain antarmuka.\nIII Low Priority: keamanan (69,29), responsivitas (71,99)."],
+[3,"Efisiensi paling berpengaruh tapi masuk Possible Overkill. Aneh?","Tidak. Cut-off importance terangkat oleh kepuasan (0,499), jadi semua dimensi ada di bawahnya. Kuadran II berarti kinerjanya sudah di atas rata-rata (73,61), bukan tidak penting. Efisiensi tetap tuas utama menaikkan kepuasan."],
+[3,"Hasil IPMA indikator dan tiga prioritas perbaikan?","Cut-off 0,073 dan 72,33. Kuadran IV: KP1 (0,173; 63,67) dan KP3 (0,164; 65,56).\n1. Naikkan KP1 dan KP3 lewat efisiensi, responsivitas, keandalan.\n2. Perbaiki kinerja terendah: RS2 64,78; KM2 65,22; KM3 65,44; KA4 71,83; RS1 72,17.\n3. Pertahankan kepercayaan (KC1–KC4)."],
+[3,"Apa rekomendasi konkret untuk Ajaib?","1. Kepuasan: pantau NPS dan ulasan, ringkasan kinerja portofolio, biaya transparan.\n2. Efisiensi: kurangi langkah beli/jual, panduan interaktif, pencarian cerdas, fitur analisis, robo advisor, investasi rutin.\n3. Responsivitas: chatbot AI, tiket dengan target waktu, eskalasi keluhan dana.\n4. Keamanan: biometrik, notifikasi real-time, konfirmasi berlapis, edukasi bank kustodian/OJK.\n5. Program loyalitas, referal, literasi risiko untuk Gen Z."],
+[3,"Apa keterbatasan penelitian?","1. Purposive daring, tak bisa digeneralisasi.\n2. Cross-sectional.\n3. EF3 0,693; RS dan DA hanya tiga indikator.\n4. Self-reported (VIF 1,096–1,565 aman); Likert = sikap yang dinyatakan, bukan perilaku aktual.\n5. R² lemah–sedang; sumber dana belum jadi moderasi; asal dana orang tua belum terstruktur; responden ≥46 tahun hanya 8.\n6. Rekomendasi belum divalidasi manajemen Ajaib."],
+[3,"Saran untuk penelitian selanjutnya?","Sempurnakan indikator efisiensi; bedakan yang pernah/belum menghubungi layanan pelanggan; tambah persepsi nilai, risiko, citra merek, switching cost; moderasi sumber dana, usia, produk; finfluencer dan toleransi risiko multi-butir; longitudinal; antaraplikasi; diferensial semantik atau data transaksi."],
+[4,"Performance KP1 63,67. Berarti hanya 63,67% responden puas?","Bukan. Itu posisi rata-rata penilaian di antara skor terendah (2) dan tertinggi (5): 63,67% dari jarak itu. Yang setuju pada KP1 74,33%, rata-rata 3,91."],
+[4,"Semua rata-rata di atas 3,8. Kenapa masih ada prioritas perbaikan?","IPMA relatif: cut-off = rata-rata, jadi selalu ada yang di bawah. Prioritas bukan berarti buruk absolut, tetapi paling menguntungkan diperbaiki karena pengaruh besar dan kinerja relatif tertinggal."],
+[4,"Kepuasan adalah hasil. Bagaimana bisa diperbaiki langsung?","Memang tidak langsung. Kepuasan dinaikkan lewat pembentuknya: efisiensi 0,250, responsivitas 0,215, keandalan 0,195. Karena itu prioritas kedua adalah indikator kualitas layanan berkinerja terendah."],
+[4,"Keamanan kinerjanya terendah tapi Low Priority. Masa tidak prioritas?","Low Priority hanya label kuadran karena importance ke loyalitas 0,124 < 0,204. Tetapi keamanan signifikan ke kepuasan dan kepercayaan, kinerjanya terendah (69,29), dan KM2, KM3 termasuk terendah. Jadi tetap masuk prioritas kedua."],
+[4,"74,3% responden pakai aplikasi lain. Apa artinya “loyal” di sini?","Loyalitas di aplikasi investasi tidak selalu eksklusif. Diukur sikap (merekomendasikan, pilihan utama) dan perilaku (terus memakai, tidak beralih). Multi-aplikasi menjelaskan R² loyalitas sedang dan dasar saran program loyalitas serta penutupan kesenjangan fitur."],
+[4,"Data self-reported satu kuesioner. Bagaimana common method bias?","Dicek dengan full collinearity VIF (Kock 2015): 1,096–1,565, di bawah 3,3 → tidak ada indikasi serius. Tetap dicatat sebagai keterbatasan."],
+[4,"Data gangguan 2022–2026. Relevan dengan waktu survei?","Untuk menunjukkan pola masalah berulang. Survei 28 September–7 Oktober 2026 menangkap persepsi pengguna yang mengalami rangkaian itu. Rating diakses 24 Agustus 2026, dekat waktu survei."],
+[4,"Kenapa 5 dimensi itu, bukan SERVQUAL atau E-S-QUAL penuh?","Diadaptasi dari E-S-QUAL (Parasuraman et al. 2005) dan kualitas situs (Aladwani & Palvia 2002), disesuaikan aplikasi investasi. SERVQUAL untuk layanan tatap muka; layanan Ajaib hampir seluruhnya mandiri lewat aplikasi."],
+[4,"Kontribusi praktis paling penting untuk Ajaib?","Tidak perlu memperbaiki semua sekaligus. Satu-satunya di Concentrate Here adalah kepuasan; tuas terbesarnya efisiensi. Paling hemat: sederhanakan alur transaksi, tuntaskan solusi layanan pelanggan (RS2), kuatkan verifikasi (KM3) dan perlindungan data (KM2)."],
+[4,"Kalau diulang, apa yang akan diubah?","Indikator RS dan DA minimal empat; butir asal dana dan hasil investasi; longitudinal atau data transaksi untuk loyalitas perilaku; validasi rekomendasi dengan manajemen Ajaib atau pakar."]
+];
+const MC=[
+["Berapa responden valid yang dianalisis?",["300","320","250","160"]],
+["Hipotesis mana yang ditolak?",["H9: responsivitas → kepercayaan","H5: desain antarmuka → kepuasan","H13: kepercayaan → loyalitas","H8: keamanan → kepercayaan"]],
+["Koefisien jalur kepuasan → loyalitas?",["0,454","0,243","0,250","0,499"]],
+["Pengaruh total kepuasan terhadap loyalitas?",["0,499","0,454","0,243","0,189"]],
+["Dimensi dengan pengaruh total terbesar ke loyalitas?",["Efisiensi (0,189)","Keandalan (0,137)","Responsivitas (0,128)","Keamanan (0,124)"]],
+["R² loyalitas pelanggan?",["0,368","0,329","0,388","0,453"]],
+["R² kepercayaan pelanggan?",["0,388","0,368","0,329","0,264"]],
+["Nilai GoF model?",["0,453 (besar)","0,362 (sedang)","0,069 (kecil)","0,568 (besar)"]],
+["Nilai SRMR (estimated model)?",["0,069","0,064","0,080","0,128"]],
+["Indikator dengan loading terendah?",["EF3 = 0,693","RS2 = 0,712","LS3 = 0,743","KC4 = 0,759"]],
+["Variabel di kuadran Concentrate Here?",["Kepuasan pelanggan","Kepercayaan pelanggan","Keamanan","Efisiensi"]],
+["Indikator di kuadran Concentrate Here?",["KP1 dan KP3","KM2 dan KM3","RS1 dan RS2","KC1 dan KC4"]],
+["Cut-off IPMA tingkat variabel?",["Importance 0,204; performance 72,43","Importance 0,073; performance 72,33","Importance 0,189; performance 73,61","Importance 0,499; performance 69,12"]],
+["Indikator kualitas layanan dengan kinerja terendah?",["RS2 (64,78)","KM2 (65,22)","KM3 (65,44)","KA4 (71,83)"]],
+["Performance KP1 63,67 artinya?",["Rata-rata penilaian ada di 63,67% jarak skor terendah–tertinggi","63,67% responden puas","Rata-rata skor 3,67","Importance KP1 63,67%"]],
+["Rumus importance efisiensi?",["(0,250×0,454)+(0,262×0,243)+(0,250×0,186×0,243)","0,250+0,262","0,250×0,454","(0,262×0,243)+0,186"]],
+["Generasi terbesar responden?",["Generasi Z, 59,0%","Milenial, 59,0%","Generasi Z, 38,3%","Milenial, 38,3%"]],
+["Gen Z pertama mengenal Ajaib dari?",["Media sosial (89,8%)","Teman (32,2%)","Orang tua (15,3%)","Iklan TV (40%)"]],
+["Responden yang juga pakai aplikasi investasi lain?",["74,3%","59,0%","89,8%","48,3%"]],
+["Hasil Kruskal-Wallis sumber dana yang signifikan?",["Kepercayaan dan loyalitas","Kepuasan saja","Ketiganya","Tidak ada"]],
+["Dasar ukuran sampel?",["Hair et al. (2010): 5–10 × indikator","Slovin 5%","Krejcie–Morgan","Lemeshow"]],
+["Rating Ajaib di App Store?",["4,2 (terendah)","4,6","4,8","4,7"]],
+["Peringkat Ajaib Sekuritas di frekuensi transaksi BEI TW I 2025?",["Ke-6 (5,74%)","Ke-1 (11,09%)","Ke-2 (8,68%)","Ke-7 (5,72%)"]],
+["Jenis mediasi kepuasan pada RS → kepercayaan?",["Mediasi penuh (indirect-only)","Parsial komplementer","Kompetitif","Tidak ada mediasi"]],
+["Tiga teori yang diintegrasikan?",["SOR, DeLone & McLean, Commitment-Trust","TAM, UTAUT, SOR","SERVQUAL, TAM, TPB","TPB, SOR, Expectation-Confirmation"]],
+["Bootstrapping dilakukan dengan berapa subsampel?",["5.000","500","1.000","10.000"]],
+["Effect size f² kepuasan → loyalitas?",["0,256 (sedang)","0,089 (kecil)","0,350 (besar)","0,010 (tidak ada)"]],
+["Waktu pengambilan data?",["28 Sep–7 Okt 2026","1–15 Agustus 2026","Oktober–November 2026","5 Desember 2026"]],
+["R² kepuasan pelanggan?",["0,329","0,388","0,368","0,256"]],
+["Rentang Q² predictive relevance?",["0,269–0,328","0,064–0,069","0,329–0,388","0,453–0,499"]],
+["Koefisien jalur kepuasan → kepercayaan (H11)?",["0,186","0,454","0,243","0,086"]],
+["Koefisien jalur kepercayaan → loyalitas (H13)?",["0,243","0,454","0,186","0,262"]],
+["Nilai t dan p untuk H9?",["t 1,564; p 0,118","t 1,964; p 0,050","t 2,564; p 0,011","t 1,064; p 0,287"]],
+["Berapa hipotesis yang diterima?",["12 dari 13","13 dari 13","11 dari 13","10 dari 13"]],
+["Software untuk PLS-SEM?",["SmartPLS 4","AMOS","LISREL","SPSS"]],
+["Batas HTMT untuk validitas diskriminan?",["< 0,85","> 0,50","> 0,70","< 0,05"]],
+["Syarat AVE dan CR?",["AVE > 0,5; CR > 0,7","AVE > 0,7; CR > 0,5","AVE > 0,3; CR > 0,6","AVE < 0,5; CR < 0,7"]],
+["Performance kepuasan (tingkat variabel)?",["69,12","72,43","63,67","65,56"]],
+["Kruskal-Wallis sumber dana untuk kepuasan?",["p 0,128, tidak signifikan","p 0,047, signifikan","p 0,011, signifikan","p 0,001, signifikan"]],
+["Butir yang mewakili komponen afektif sikap?",["KP1 dan KP4","LS1 dan LP1","EF1 dan KA1","KC1 dan KC4"]],
+["Teori yang menjustifikasi kepercayaan sebagai mediator?",["Commitment-Trust (Morgan & Hunt 1994)","TAM (Davis 1989)","SERVQUAL (Parasuraman 1988)","Expectation-Confirmation (Oliver 1980)"]],
+["Skala Likert awalnya dirancang untuk mengukur apa?",["Sikap (Likert 1932)","Frekuensi perilaku","Pendapatan","Kepribadian"]],
+["Kuadran IPMA dengan importance tinggi dan kinerja tinggi?",["Keep Up the Good Work","Concentrate Here","Possible Overkill","Low Priority"]],
+["Arti kuadran Concentrate Here?",["Importance tinggi, kinerja rendah","Importance rendah, kinerja tinggi","Importance rendah, kinerja rendah","Importance tinggi, kinerja tinggi"]],
+["Persentase responden laki-laki?",["51,7%","48,3%","59,0%","46,0%"]],
+["Pendidikan terakhir terbanyak?",["S1 (46%)","SMA (46%)","S2 (33,7%)","D3 (21%)"]],
+["Responden yang memakai Ajaib lebih dari 1 tahun?",["70,3%","74,3%","59,0%","51,7%"]],
+["Pendorong terbesar Gen Z mulai berinvestasi?",["Influencer (32,2%)","Teman/saudara (27,1%)","Orang tua (15,3%)","Media sosial (89,8%)"]],
+["Kode indikator loyalitas sikap?",["LS1–LS3","LP1–LP3","KC1–KC4","KP1–KP4"]],
+["Contoh jalur mediasi berantai?",["EF → KP → KC → LP","EF → LP","KP → EF → LP","LP → KC → KP"]],
+["Koefisien efisiensi → kepercayaan?",["0,262","0,250","0,189","0,086"]],
+["Kepuasan tidak sama dengan '63,67% puas' karena…",["Performance adalah skor rata-rata yang diubah ke skala 0–100","Datanya tidak valid","Itu nilai importance","Sampelnya kecil"]]
+];
+const SA=[
+["Hipotesis mana yang ditolak?",["h9"],"H9 (responsivitas → kepercayaan)"],
+["R² loyalitas pelanggan?",["0.368"],"0,368"],
+["R² kepuasan pelanggan?",["0.329"],"0,329"],
+["R² kepercayaan pelanggan?",["0.388"],"0,388"],
+["Koefisien jalur kepuasan → loyalitas?",["0.454"],"0,454"],
+["Pengaruh total kepuasan terhadap loyalitas?",["0.499"],"0,499"],
+["Nilai GoF model?",["0.453"],"0,453"],
+["SRMR saturated model?",["0.064"],"0,064"],
+["Jumlah responden valid?",["300"],"300"],
+["Jumlah indikator kuesioner?",["32"],"32"],
+["Jumlah subsampel bootstrapping?",["5000","5.000"],"5.000"],
+["Variabel di kuadran Concentrate Here?",["kepuasan","kp"],"Kepuasan pelanggan (KP)"],
+["Sebut satu indikator di kuadran Concentrate Here.",["kp1","kp3"],"KP1 atau KP3"],
+["Dimensi dengan pengaruh total terbesar ke loyalitas?",["efisiensi","ef"],"Efisiensi (0,189)"],
+["Indikator kualitas layanan dengan kinerja terendah?",["rs2"],"RS2 (64,78)"],
+["Persentase responden Generasi Z?",["59","59.0"],"59,0%"],
+["Rating Ajaib di App Store?",["4.2"],"4,2"],
+["Software analisis PLS-SEM?",["smartpls"],"SmartPLS 4"],
+["Teknik pengambilan sampel?",["purposive"],"Purposive sampling"],
+["Indikator dengan loading terendah?",["ef3"],"EF3 (0,693)"],
+["Cut-off importance IPMA tingkat indikator?",["0.073"],"0,073"],
+["Nilai p untuk H9?",["0.118"],"0,118"],
+["Nilai p Kruskal-Wallis sumber dana untuk loyalitas?",["0.011"],"0,011"],
+["Siapa perancang skala Likert (tahun 1932)?",["likert","rensislikert"],"Rensis Likert"],
+["Koefisien jalur responsivitas → kepercayaan?",["0.086"],"0,086"],
+["Performance KP1?",["63.67"],"63,67"],
+["Persentase responden yang juga pakai aplikasi lain?",["74.3"],"74,3%"],
+["Kerangka teori utama yang menyusun alur stimulus–organism–response?",["sor","stimulusorganismresponse"],"SOR"]
+];
+const ES=[
+["Jelaskan alur model penelitian Anda dengan kerangka SOR.","Stimulus: lima dimensi kualitas layanan elektronik (efisiensi, keandalan, keamanan, responsivitas, desain antarmuka). Organism: kepuasan (afektif) dan kepercayaan (kognitif) pelanggan. Response: loyalitas pelanggan (sikap dan perilaku). Kualitas layanan tidak langsung ke loyalitas; pengaruhnya lewat kepuasan dan kepercayaan, paralel dan berantai (KP → KC).",["stimulus","organism","respons","kepuasan","kepercayaan","loyalitas","kualitas layanan","efisiensi"]],
+["Mengapa memakai PLS-SEM, bukan CB-SEM atau regresi?","Tujuan penelitian prediktif (menjelaskan varians loyalitas). Model kompleks: 8 konstruk, 32 indikator, mediasi paralel dan berantai. PLS-SEM tidak mensyaratkan normalitas multivariat dan stabil pada sampel moderat (300). Regresi tidak bisa menguji model pengukuran dan banyak jalur mediasi sekaligus.",["prediktif|prediksi","kompleks","mediasi","normalitas","sampel","model pengukuran","32"]],
+["Kuesioner Anda hanya setuju–tidak setuju. Bagaimana itu bisa menggambarkan sikap dan dipakai untuk IPMA?","Skala Likert sejak awal dirancang untuk mengukur sikap (Likert 1932). Tingkat persetujuan terhadap pernyataan evaluatif menunjukkan arah dan intensitas penilaian; sikap dibaca dari gabungan butir sebagai skor variabel laten. Butir mencakup komponen kognitif, afektif (KP1, KP4), dan konatif (LS1, LP1, LP3). Di IPMA, performance = rata-rata sikap yang diubah ke skala 0–100, importance = pengaruh total.",["likert","sikap","intensitas|arah","laten","kognitif","afektif","konatif","0–100|0-100|skala 0"]],
+["Jelaskan IPMA dan cara membaca kuadrannya.","IPMA menggabungkan importance (pengaruh total ke loyalitas) dan performance (skor rata-rata skala 0–100). Garis pembagi = rata-rata importance dan performance (variabel 0,204 dan 72,43). Concentrate Here = importance tinggi, kinerja rendah → prioritas. Keep Up the Good Work = tinggi-tinggi. Possible Overkill = importance rendah, kinerja tinggi. Low Priority = rendah-rendah.",["importance","performance","pengaruh total|total effect","0–100|0-100|skala 0","concentrate here","keep up","prioritas","0,204|72,43"]],
+["Mengapa H9 ditolak dan apa artinya bagi Ajaib?","Koefisien responsivitas → kepercayaan 0,086 dengan t 1,564 dan p 0,118 (> 0,05), jadi tidak signifikan. Tetapi responsivitas → kepuasan → kepercayaan signifikan, sehingga kepuasan memediasi penuh (indirect-only). Artinya layanan pelanggan yang cepat tidak langsung membangun kepercayaan; ia harus menuntaskan masalah dulu sampai pengguna puas.",["0,086","1,564","0,118","kepuasan","mediasi penuh|indirect","responsivitas","tidak signifikan"]],
+["Mengapa kepuasan menjadi prioritas utama perbaikan?","Kepuasan punya pengaruh total terbesar ke loyalitas (0,499) tetapi kinerjanya terendah (69,12, di bawah rata-rata 72,43), sehingga satu-satunya variabel di Concentrate Here. Di tingkat indikator, KP1 (63,67) dan KP3 (65,56) ada di Concentrate Here. Tuas terbesarnya efisiensi (pengaruh total 0,189).",["0,499","69,12","concentrate here","kp1","kp3","efisiensi","72,43"]],
+["Apa rekomendasi manajerial Anda untuk Ajaib?","Naikkan kepuasan lewat efisiensi: sederhanakan alur transaksi. Perbaiki responsivitas: tuntaskan solusi keluhan (RS2) dan percepat respons (RS1). Kuatkan keamanan: perlindungan data (KM2) dan verifikasi OTP/biometrik (KM3). Jaga keandalan layanan sesuai janji (KA4). Kepercayaan sudah menjadi kekuatan, jadi dipertahankan.",["efisiensi","rs2|solusi","rs1|respons","km2|perlindungan data","km3|verifikasi|otp","ka4|janji","kepuasan"]],
+["Apa keterbatasan penelitian Anda dan saran untuk penelitian berikutnya?","Purposive sampling, jadi hasil tidak digeneralisasi ke seluruh pengguna. Loyalitas diukur sebagai sikap yang dinyatakan (stated), bukan perilaku nyata. Data diambil satu waktu. RS dan DA hanya tiga indikator. Saran: data transaksi atau longitudinal untuk loyalitas perilaku, semantic differential, indikator RS/DA minimal empat, dan perbandingan antaraplikasi.",["purposive","generalisasi","sikap|stated","transaksi","longitudinal|satu waktu","indikator","semantic differential|antaraplikasi"]],
+["Apa kebaruan (novelty) penelitian Anda?","1) Mediasi ganda paralel sekaligus berantai (KP → KC) di konteks aplikasi investasi. 2) Integrasi SOR, DeLone & McLean, dan Commitment-Trust dalam satu model. 3) IPMA tingkat variabel dan indikator sehingga prioritas operasional. 4) Profil pengguna: dana orang tua dan peran finfluencer pada Generasi Z.",["paralel","berantai","sor","delone|d&m","commitment","ipma","indikator","finfluencer|influencer|orang tua"]],
+["Ceritakan temuan profil responden dan implikasinya bagi loyalitas.","300 responden, 59,0% Generasi Z, terbanyak usia 25–29, S1, pendapatan Rp3–5 juta. 89,8% Gen Z mengenal Ajaib dari media sosial dan influencer jadi pendorong terbesar (32,2%). 74,3% juga memakai aplikasi investasi lain, jadi biaya beralih rendah. Implikasinya: loyalitas tidak bisa diandalkan dari akuisisi; harus dijaga lewat kepuasan dan kepercayaan.",["generasi z|gen z","59","media sosial","89,8","74,3","aplikasi lain|beralih","influencer"]]
+];
+const K='latihan-ujian-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+S.st=S.st||{};S.best=S.best||0;S.bestSA=S.bestSA||0;S.es=S.es||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function prog(){
+  const n=Q.length;let b=0,r=0,k=0;Q.forEach((_,i)=>{const s=S.st[i];if(s==='bisa')b++;else if(s==='ragu')r++;else if(s==='belum')k++});
+  const p=$('pbar');p.innerHTML='';
+  [[b,'var(--ok)'],[r,'var(--y)'],[k,'var(--bad)']].forEach(([v,c])=>{const i=el('i');i.style.width=(v/n*100)+'%';i.style.background=c;p.appendChild(i)});
+  const lg=$('leg');lg.innerHTML='';
+  [['Bisa',b],['Ragu',r],['Belum',k],['Belum dibuka',n-b-r-k],['Pilihan ganda terbaik',S.best+'/15'],['Jawab singkat terbaik',S.bestSA+'/10'],['Essay dikerjakan',Object.keys(S.es).length+'/'+ES.length]].forEach(([l,v])=>{const s=el('span');s.append(l+' ');s.appendChild(el('b',null,String(v)));lg.appendChild(s)});
+  const d=Math.ceil((new Date(2026,11,23,10)-new Date())/864e5);
+  $('left').textContent=d>0?d+' hari lagi':'Hari ujian';
+}
+
+/* Kartu */
+const fb=$('f-bab');[['0','Semua materi']].concat(Object.entries(BAB)).forEach(([v,t])=>{const o=el('option',null,t);o.value=v;fb.appendChild(o)});
+let deck=[],pos=0,shown=false;
+function build(){
+  const b=+fb.value,f=$('f-st').value;
+  deck=Q.map((_,i)=>i).filter(i=>(!b||Q[i][0]===b)&&(f==='all'||(f==='todo'&&S.st[i]!=='bisa')||(f==='new'&&!S.st[i])));
+  pos=0;shown=false;card();
+}
+function card(){
+  const c=$('fc'),ct=$('fc-ctl');c.innerHTML='';ct.innerHTML='';
+  if(!deck.length){c.appendChild(el('p','q','Semua kartu di pilihan ini sudah dikuasai.'));c.appendChild(el('p','note','Ganti pilihan "Tampilkan" ke Semua untuk mengulang.'));return}
+  const i=deck[pos],[b,q,a]=Q[i];
+  c.appendChild(el('div','tag',`Soal ${i+1} · ${BAB[b]} · kartu ${pos+1} dari ${deck.length}`+(S.st[i]?` · terakhir: ${S.st[i]}`:'')));
+  c.appendChild(el('div','q',q));
+  const g=el('div','grow');c.appendChild(g);
+  if(shown)g.appendChild(el('div','a',a));
+  else g.appendChild(el('p','note','Jawab dengan suara keras dulu, lalu buka jawabannya.'));
+  const B=(t,cl,fn)=>{const x=el('button','btn'+(cl?' '+cl:''),t);x.onclick=fn;ct.appendChild(x)};
+  B('← Sebelumnya','',()=>{pos=(pos-1+deck.length)%deck.length;shown=false;card()});
+  if(!shown)B('Buka jawaban','pri',()=>{shown=true;card()});
+  else{[['Bisa','bisa'],['Ragu','ragu'],['Belum','belum']].forEach(([t,v])=>B(t,'',()=>{S.st[i]=v;save();prog();pos=(pos+1)%deck.length;shown=false;card()}))}
+  B('Acak','',()=>{deck=shuffle(deck);pos=0;shown=false;card()});
+  B('Berikutnya →','',()=>{pos=(pos+1)%deck.length;shown=false;card()});
+}
+fb.onchange=build;$('f-st').onchange=build;
+
+/* Kuis */
+let qs=[],qi=0,score=0;
+function qstart(){qs=shuffle(MC.map((m,i)=>i)).slice(0,15);qi=0;score=0;qrender()}
+function qrender(){
+  const c=$('qz');c.innerHTML='';
+  if(qi>=qs.length){
+    if(score>S.best){S.best=score;save();prog()}
+    c.appendChild(el('div','tag','Hasil kuis'));c.appendChild(el('div','big',score+' / '+qs.length));
+    c.appendChild(el('p','sub',score>=13?'Siap. Ulangi sekali lagi besok pagi.':score>=10?'Hampir. Ulang kartu yang masih ragu.':'Ulang lembar angka di kartu Hari 3 dulu.'));
+    const x=el('button','btn pri','Main lagi');x.onclick=qstart;c.appendChild(x);return}
+  const [q,o]=MC[qs[qi]];
+  c.appendChild(el('div','tag',`Pertanyaan ${qi+1} dari ${qs.length} · skor ${score}`));
+  c.appendChild(el('div','q',q));
+  const box=el('div','opts');c.appendChild(box);
+  const opts=shuffle(o.map((t,k)=>[t,k===0]));
+  opts.forEach(([t,ok])=>{const b=el('button','opt',t);b.onclick=()=>{
+    [...box.children].forEach((x,j)=>{x.disabled=true;if(opts[j][1])x.classList.add('right')});
+    if(ok)score++;else b.classList.add('wrong');
+    const n=el('button','btn pri',qi+1<qs.length?'Lanjut →':'Lihat hasil');n.style.marginTop='14px';n.onclick=()=>{qi++;qrender()};c.appendChild(n);n.focus();
+  };box.appendChild(b)});
+}
+
+/* Jawab singkat */
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/,/g,'.').replace(/[^a-z0-9.]/g,'').replace(/^\.+|\.+$/g,'');
+let aq=[],ai=0,ascore=0,adone=false;
+function astart(){aq=shuffle(SA.map((_,i)=>i)).slice(0,10);ai=0;ascore=0;adone=false;arender()}
+function arender(){
+  const c=$('sa');c.innerHTML='';
+  if(ai>=aq.length){
+    if(ascore>S.bestSA){S.bestSA=ascore;save();prog()}
+    c.appendChild(el('div','tag','Hasil jawab singkat'));c.appendChild(el('div','big',ascore+' / 10'));
+    c.appendChild(el('p','grow sub',ascore>=9?'Angka sudah nempel. Lanjut Essay.':ascore>=7?'Hampir. Ulangi sekali lagi.':'Buka lembar hafalan angka di dokumen bank soal, lalu coba lagi.'));
+    const x=el('button','btn pri','Main lagi');x.onclick=astart;c.appendChild(x);return}
+  const [q,acc,disp]=SA[aq[ai]];
+  c.appendChild(el('div','tag',`Soal ${ai+1} dari 10 · skor ${ascore}`));
+  c.appendChild(el('label','q',q)).htmlFor='sa-in';
+  const inp=el('input','in');inp.type='text';inp.id='sa-in';inp.autocomplete='off';inp.placeholder='Ketik jawaban singkat, lalu Enter';c.appendChild(inp);
+  const out=el('div','grow');c.appendChild(out);
+  const row=el('div','row');row.style.marginTop='14px';c.appendChild(row);
+  const next=()=>{ai++;arender()};
+  const check=()=>{
+    if(adone)return;const v=nz(inp.value);if(!v){inp.focus();return}
+    adone=true;inp.disabled=true;row.innerHTML='';
+    const ok=acc.some(a=>{const n=nz(a);return v===n||(n.length>=4&&v.includes(n))});
+    if(ok)ascore++;
+    out.appendChild(el('div','res '+(ok?'ok':'no'),ok?'Benar':'Belum tepat'));
+    out.appendChild(el('div','a','Jawaban: '+disp));
+    if(!ok){const o=el('button','btn','Jawabanku sebenarnya benar');o.onclick=()=>{ascore++;o.remove();out.firstChild.textContent='Dihitung benar';out.firstChild.className='res ok'};row.appendChild(o)}
+    const n=el('button','btn pri',ai+1<aq.length?'Lanjut →':'Lihat hasil');n.onclick=()=>{adone=false;next()};row.appendChild(n);n.focus();
+  };
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};
+  const b=el('button','btn pri','Cek');b.onclick=check;row.appendChild(b);
+  const s=el('button','btn','Lewati');s.onclick=()=>{adone=false;next()};row.appendChild(s);
+  setTimeout(()=>inp.focus(),0);
+}
+
+/* Essay */
+const nw=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/,/g,'.').replace(/\s+/g,' ');
+let ei=0,eshow=false,etext='';
+function erender(){
+  const c=$('es');c.innerHTML='';
+  const [q,m,kw]=ES[ei];
+  c.appendChild(el('div','tag',`Essay ${ei+1} dari ${ES.length}`+(S.es[ei]!=null?` · skor terakhir ${S.es[ei]}%`:'')));
+  c.appendChild(el('label','q',q)).htmlFor='es-in';
+  const ta=el('textarea');ta.id='es-in';ta.placeholder='Tulis jawabanmu seperti menjawab penguji: poin utama, angka pendukung, dan artinya.';ta.value=etext;ta.oninput=()=>{etext=ta.value};c.appendChild(ta);
+  const g=el('div','grow');c.appendChild(g);
+  const row=el('div','row');row.style.marginTop='14px';
+  if(eshow){
+    const t=nw(etext);const hits=kw.map(k=>k.split('|').some(a=>t.includes(nw(a))));
+    const pct=Math.round(hits.filter(Boolean).length/kw.length*100);
+    S.es[ei]=pct;save();prog();
+    g.appendChild(el('div','res '+(pct>=70?'ok':'no'),`Poin kunci tercakup: ${hits.filter(Boolean).length} dari ${kw.length} (${pct}%)`));
+    const k=el('div','kw');kw.forEach((w,j)=>{const s=el('span',hits[j]?'hit':'',(hits[j]?'✓ ':'')+w.split('|')[0]);k.appendChild(s)});g.appendChild(k);
+    g.appendChild(el('div','a','Contoh jawaban:\n'+m));
+    g.appendChild(el('p','note','Penilaian otomatis hanya mengecek kata kunci. Bandingkan juga alur argumenmu dengan contoh jawaban.'));
+  }
+  c.appendChild(row);
+  const B=(t,cl,fn)=>{const x=el('button','btn'+(cl?' '+cl:''),t);x.onclick=fn;row.appendChild(x)};
+  B('← Sebelumnya','',()=>{ei=(ei-1+ES.length)%ES.length;eshow=false;etext='';erender()});
+  if(!eshow)B('Nilai jawabanku','pri',()=>{if(!etext.trim()){ta.focus();return}eshow=true;erender()});
+  else B('Tulis ulang','',()=>{eshow=false;erender()});
+  B('Berikutnya →','',()=>{ei=(ei+1)%ES.length;eshow=false;etext='';erender()});
+}
+
+/* Simulasi */
+let sq=[],si=0,tm=null,sec=0,phase='intro';
+function sstart(){sq=shuffle(Q.map((_,i)=>i)).slice(0,10);si=0;phase='ask';srender()}
+function tick(){sec--;const t=$('tm');if(t){t.textContent=fmt(sec);t.classList.toggle('low',sec<=20)}if(sec<=0){clearInterval(tm);phase='reveal';srender()}}
+const fmt=s=>Math.floor(Math.max(s,0)/60)+':'+String(Math.max(s,0)%60).padStart(2,'0');
+function srender(){
+  clearInterval(tm);const c=$('sm');c.innerHTML='';
+  if(phase==='intro'){c.appendChild(el('div','q','Simulasi sidang: 10 pertanyaan acak, 2 menit per pertanyaan.'));c.appendChild(el('p','grow note','Bayangkan penguji di depanmu. Jawab dengan suara keras sampai waktu habis atau tekan Selesai menjawab, lalu bandingkan dengan jawaban model dan nilai dirimu sendiri.'));const b=el('button','btn pri','Mulai simulasi');b.onclick=sstart;c.appendChild(b);return}
+  if(si>=sq.length){const ok=sq.filter(i=>S.st[i]==='bisa').length;c.appendChild(el('div','tag','Simulasi selesai'));c.appendChild(el('div','big',ok+' / 10 bisa'));c.appendChild(el('p','grow sub','Soal yang ditandai Ragu atau Belum muncul lagi di Kartu dengan pilihan "Belum dikuasai".'));const b=el('button','btn pri','Simulasi lagi');b.onclick=sstart;c.appendChild(b);return}
+  const i=sq[si],[bb,q,a]=Q[i];
+  c.appendChild(el('div','tag',`Penguji bertanya · ${si+1} dari 10 · ${BAB[bb]}`));
+  c.appendChild(el('div','q',q));
+  if(phase==='ask'){
+    sec=120;const t=el('div','timer',fmt(sec));t.id='tm';c.appendChild(t);c.appendChild(el('div','grow'));
+    const b=el('button','btn pri','Selesai menjawab');b.onclick=()=>{phase='reveal';srender()};c.appendChild(b);tm=setInterval(tick,1000);
+  }else{
+    c.appendChild(el('div','a grow',a));
+    const r=el('div','row');r.style.marginTop='14px';c.appendChild(r);
+    [['Bisa','bisa'],['Ragu','ragu'],['Belum','belum']].forEach(([t,v])=>{const b=el('button','btn',t);b.onclick=()=>{S.st[i]=v;save();prog();si++;phase='ask';srender()};r.appendChild(b)});
+  }
+}
+
+/* Tabs */
+const tabs=[...document.querySelectorAll('#tabs button')];
+function show(m){tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));['kartu','kuis','sa','es','sim'].forEach(k=>$('v-'+k).hidden=k!==m);if(m!=='sim'){clearInterval(tm);phase='intro';srender()}if(m==='kuis'&&!qs.length)qstart();if(m==='sa'&&!aq.length)astart();if(m==='es')erender();if(m==='sim')srender()}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.m));
+document.addEventListener('keydown',e=>{if($('v-kartu').hidden||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'){pos=(pos+1)%Math.max(deck.length,1);shown=false;card()}else if(e.key==='ArrowLeft'){pos=(pos-1+deck.length)%Math.max(deck.length,1);shown=false;card()}else if(e.key===' '&&!shown&&deck.length){e.preventDefault();shown=true;card()}});
+build();prog();srender();
+}
+</script>
